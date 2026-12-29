@@ -28,7 +28,8 @@ The canonical source of truth for **Helvet** lives at `/Users/jminguely/Dev/helv
      - **Apple (macOS / iOS)**: copy `/Users/jminguely/Dev/helvet/tokens/generated/HelvetTheme.swift` and set `HelvetTheme.appAccent = .<accent>`.
      - **Web**: copy `/Users/jminguely/Dev/helvet/tokens/generated/helvet-tokens.css` and `templates/web-starter.css`, setting `data-accent="<accent>"` on `<html>`.
    - For app icons, follow `/Users/jminguely/Dev/helvet/docs/ICONOGRAPHY.md` and adapt `templates/generate-icon.swift` (macOS padded squircle + iOS full-bleed opaque `1024×1024` RGB).
-   - Set up the **Helvet Standard Command Grammar** (`Makefile` + `scripts/helvet.conf` + reusable `scripts/` including `qa.sh` from `/Users/jminguely/Dev/helvet/templates/`), following `docs/ENGINEERING.md` and `docs/VISUAL_QA.md`.
+   - Set up the **Helvet Standard Command Grammar** (`Makefile` + `scripts/helvet.conf` + unified `scripts/` including `qa.sh`, `release-ios*.sh`, and `release-mac.sh` / `release-check.sh` / `update_appcast.py` from `/Users/jminguely/Dev/helvet/templates/`), following `docs/ENGINEERING.md` and `docs/VISUAL_QA.md`.
+   - For Apple persistence & sharing, default to **local GRDB SQLite (App Group container) + Apple `CKSyncEngine` + optional zone-wide `CKShare`**, keeping portable packages (`.recetas`, `.licht`, `.chiffres`) as backup/export/import formats.
 
 3. **When migrating an existing Helvet app to Helvet 2.0**:
    - Sync color & geometry tokens from `/Users/jminguely/Dev/helvet/tokens/generated/HelvetTheme.swift` (or `helvet-tokens.css`), preserving the app's registered accent.

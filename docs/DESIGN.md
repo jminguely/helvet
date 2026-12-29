@@ -2,7 +2,7 @@
 
 ## Visual World
 
-**Swiss Editorial Air & Instrument Precision** — an adaptive monochrome chassis anchored on **pure white in Light Mode (`#FFFFFF`)** and **deep obsidian in Dark Mode (`#0B0B0D`)**. Hierarchy comes from generous open whitespace, borderless tonal surfaces (`#F4F4F6` / `#18181C`), circular thumbnails/medallions, full-pill capsule CTAs, bold solid/filled SF Symbols, tabular numerals, and **one** signature precision accent color per app (strictly rationed).
+**Swiss Editorial Air & Instrument Precision** — an adaptive monochrome chassis anchored on **pure white in Light Mode (`#FFFFFF`)** and **deep obsidian in Dark Mode (`#0B0B0C`)**. Hierarchy comes from generous open whitespace, borderless warm-stone tonal surfaces (`#F5F4F1` / `#19191B`), circular thumbnails/medallions, full-pill capsule CTAs, bold solid/filled SF Symbols, tabular numerals, and **one** signature precision accent color per app (strictly rationed).
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **95% of every screen is monochrome** (pure white/obsidian canvas, borderless tonal fills, 3-level ink hierarchy).
 - **Zero card-outline clutter.** Do not box list rows or data sections inside hairline-bordered rectangles. Let content sit directly on `canvas` separated by generous spacing (`20–28pt`) or subtle inset hairlines, and reserve borderless `surface` blocks (`20pt` radius) for chunky stat tiles, step/content blocks, and grouped controls.
-- **Zero system blue leakage.** Always override global `.tint` / accent to `inkPrimary` (`#111114` / `#F5F5F7`).
+- **Zero system blue leakage.** Always override global `.tint` / accent to `inkPrimary` (`#161614` / `#F5F4F1`).
 - **One precision accent per app** (chosen from `docs/ACCENTS.md`). Reserved strictly for:
   1. The single highlight detail in the app icon & brand mark.
   2. Active navigation rail indicator dot (`6pt`) and active status/verified checkmarks.

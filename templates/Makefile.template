@@ -48,17 +48,17 @@ branding:
 release-check:
 	./scripts/release-check.sh
 
-## Cut & publish a primary release (auto-bumps patch; optional: BUMP=patch|minor|major or VERSION=1.2.0, YES=1, SKIP_QA=1)
+## Cut & publish a macOS release (Developer ID + Notarized DMG + Sparkle; auto-bumps patch; BUMP=patch|minor|major or VERSION=1.2.0, YES=1, SKIP_QA=1)
 release:
-	./scripts/release.sh \
+	./scripts/release-mac.sh \
 		$(if $(VERSION),--version $(VERSION),--bump $(or $(BUMP),patch)) \
 		$(if $(YES),--yes) \
 		$(if $(SKIP_TESTS),--skip-tests) \
 		$(if $(SKIP_QA),--skip-qa)
 
-## Dry-run primary release into dist/ without tagging or uploading
+## Dry-run macOS release into dist/ without tagging or uploading
 release-dry:
-	./scripts/release.sh --no-publish --yes \
+	./scripts/release-mac.sh --no-publish --yes \
 		$(if $(VERSION),--version $(VERSION),--bump $(or $(BUMP),patch)) \
 		$(if $(SKIP_TESTS),--skip-tests) \
 		$(if $(SKIP_QA),--skip-qa)

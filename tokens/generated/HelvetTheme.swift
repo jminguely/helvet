@@ -11,6 +11,7 @@ import UIKit
 public enum HelvetAccent: String, CaseIterable, Sendable {
         case vermilion // Swiss Vermilion
         case cobalt // Alpine Cobalt
+        case sky // Alpine Sky
         case emerald // Glacier Emerald
         case amber // Signal Ochre
         case plum // Graphite Plum
@@ -20,6 +21,7 @@ public enum HelvetAccent: String, CaseIterable, Sendable {
         switch self {
         case .vermilion: return .helvetAdaptive(light: (0.839, 0.231, 0.133), dark: (0.949, 0.341, 0.239))
         case .cobalt: return .helvetAdaptive(light: (0.122, 0.337, 0.722), dark: (0.357, 0.573, 0.961))
+        case .sky: return .helvetAdaptive(light: (0.059, 0.431, 0.651), dark: (0.392, 0.749, 0.949))
         case .emerald: return .helvetAdaptive(light: (0.082, 0.478, 0.294), dark: (0.204, 0.780, 0.482))
         case .amber: return .helvetAdaptive(light: (0.659, 0.365, 0.000), dark: (0.941, 0.639, 0.169))
         case .plum: return .helvetAdaptive(light: (0.494, 0.227, 0.949), dark: (0.655, 0.545, 0.980))
@@ -31,6 +33,7 @@ public enum HelvetAccent: String, CaseIterable, Sendable {
         switch self {
         case .vermilion: return .helvetAdaptive(light: (0.839, 0.231, 0.133), dark: (0.839, 0.231, 0.133))
         case .cobalt: return .helvetAdaptive(light: (0.122, 0.337, 0.722), dark: (0.122, 0.337, 0.722))
+        case .sky: return .helvetAdaptive(light: (0.059, 0.431, 0.651), dark: (0.059, 0.431, 0.651))
         case .emerald: return .helvetAdaptive(light: (0.082, 0.478, 0.294), dark: (0.082, 0.478, 0.294))
         case .amber: return .helvetAdaptive(light: (0.659, 0.365, 0.000), dark: (0.659, 0.365, 0.000))
         case .plum: return .helvetAdaptive(light: (0.427, 0.157, 0.851), dark: (0.427, 0.157, 0.851))
@@ -42,6 +45,7 @@ public enum HelvetAccent: String, CaseIterable, Sendable {
         switch self {
         case .vermilion: return .helvetAdaptive(light: (0.749, 0.196, 0.106), dark: (0.788, 0.204, 0.110))
         case .cobalt: return .helvetAdaptive(light: (0.098, 0.278, 0.600), dark: (0.157, 0.392, 0.800))
+        case .sky: return .helvetAdaptive(light: (0.043, 0.337, 0.514), dark: (0.071, 0.471, 0.710))
         case .emerald: return .helvetAdaptive(light: (0.067, 0.396, 0.243), dark: (0.106, 0.561, 0.349))
         case .amber: return .helvetAdaptive(light: (0.549, 0.302, 0.000), dark: (0.761, 0.420, 0.000))
         case .plum: return .helvetAdaptive(light: (0.357, 0.129, 0.714), dark: (0.486, 0.227, 0.929))

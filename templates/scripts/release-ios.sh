@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Helvet iOS — one-command TestFlight release:
-#   test → bump version & build → xcodegen → archive (iOS) → upload to TestFlight → commit & push.
+#   test → Visual QA gate → bump version & build → xcodegen → archive (iOS) → upload to TestFlight → commit & push.
 #
 #   ./scripts/release-ios.sh [options]
 #   Options:
@@ -31,6 +31,16 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ -n "$EXPLICIT_VERSION" && -n "$BUMP_KIND" ]]; then
+  die "Cannot combine --version and --bump."
+fi
+if [[ -n "$BUMP_KIND" ]]; then
+  case "$BUMP_KIND" in
+    patch|minor|major|none) ;;
+    *) die "Invalid bump kind: $BUMP_KIND (expected patch, minor, major, or none)" ;;
+  esac
+fi
+
 cd "$REPO_ROOT"
 load_asc_config
 
@@ -46,17 +56,13 @@ else
   command -v xcodebuild >/dev/null || die "xcodebuild not found"
 fi
 
-TEAM_ID="$(project_setting DEVELOPMENT_TEAM)"
+TEAM_ID="$(read_team_id)"
 [[ -n "$TEAM_ID" ]] || die "Could not read DEVELOPMENT_TEAM from $IOS_DIR/project.yml"
 
 # --- 2. Version & Build ------------------------------------------------------------------------
 CUR_VERSION="$(project_setting MARKETING_VERSION)"
 CUR_BUILD="$(project_setting CURRENT_PROJECT_VERSION)"
 [[ -n "$CUR_VERSION" && -n "$CUR_BUILD" ]] || die "Could not read MARKETING_VERSION / CURRENT_PROJECT_VERSION from $IOS_DIR/project.yml"
-
-if [[ -n "$EXPLICIT_VERSION" && -n "$BUMP_KIND" ]]; then
-  die "Cannot combine --version and --bump."
-fi
 
 if [[ -n "$EXPLICIT_VERSION" ]]; then
   VERSION="${EXPLICIT_VERSION#v}"
@@ -108,6 +114,7 @@ trap restore_project_yml EXIT
 
 sed -i '' -E "s/^([[:space:]]*MARKETING_VERSION:).*/\1 \"$VERSION\"/" "$PROJECT_YML"
 sed -i '' -E "s/^([[:space:]]*CURRENT_PROJECT_VERSION:).*/\1 \"$BUILD\"/" "$PROJECT_YML"
+run_pre_build_hook
 (cd "$IOS_ROOT" && xcodegen generate >/dev/null)
 
 # --- 5. Archive --------------------------------------------------------------------------------

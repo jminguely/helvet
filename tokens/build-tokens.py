@@ -217,12 +217,16 @@ def build_css(tokens: dict, default_accent: str) -> str:
   --helvet-accent-hover: {a['hoverLight']};
 }}
 @media (prefers-color-scheme: dark) {{
-  :root:not([data-theme="light"])[data-accent="{key}"],
-  [data-theme="dark"][data-accent="{key}"] {{
+  :root:not([data-theme="light"])[data-accent="{key}"] {{
     --helvet-accent: {a['dark']};
     --helvet-accent-fill: {a['fillDark']};
     --helvet-accent-hover: {a['hoverDark']};
   }}
+}}
+[data-theme="dark"][data-accent="{key}"] {{
+  --helvet-accent: {a['dark']};
+  --helvet-accent-fill: {a['fillDark']};
+  --helvet-accent-hover: {a['hoverDark']};
 }}"""
         )
 

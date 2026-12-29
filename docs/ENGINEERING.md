@@ -1,10 +1,11 @@
 # Helvet Engineering Conventions
 
 ## Data & Persistence (Local-First)
-- **Apple Apps (macOS / iOS)**: Prefer a portable document/package folder (e.g., `*.<appname>/`) containing a SQLite database (via GRDB), `assets/`, `backups/`, and `manifest.json`.
-  - Use a lockfile (`.lock.json`) on desktop to warn against concurrent multi-machine writes.
-  - Maintain rolling daily SQLite backups (e.g. last 14 snapshots) plus pre-update / pre-migration backups.
-  - For iOS companion sync over iCloud Drive, prefer read-only snapshot reads + conflict-free append-only `inbox/` event files merged by the desktop app.
+- **Apple Apps (macOS / iOS)**: Standardize on **local SQLite (via GRDB) inside an App Group container (`group.ch.helvet.<app>`) + Apple `CKSyncEngine` CloudKit sync + optional zone-wide `CKShare` household sharing**:
+  - Works 100% offline with zero third-party servers, zero forced accounts, and zero subscriptions.
+  - Private DB syncs silently across the user's own devices; optional zone-wide `CKShare` enables live household/partner collaboration over Apple's Shared DB (reference implementation: **Recetas** `HouseholdSyncCoordinator`).
+  - Maintain rolling backups and idempotent `DatabaseMigrator` schema migrations; expose portable export/import archives (`.recetas`, `.licht`, `.chiffres`, OPML, Markdown) as first-class backup and interchange formats — **not** as the sync transport.
+  - Hardware/vault apps with specialized sync targets (e.g. **Ward** SQLCipher + Bitwarden/Vaultwarden, **Coucou** Rust/UniFFI + `iroh` P2P QUIC) remain explicit domain-driven exceptions.
 - **Web Apps**: Prefer local-first storage (IndexedDB / OPFS / SQLite-WASM / JSON export-import) when offline-capable; keep backend state minimal, inspectable, and exportable.
 
 ## Platform & Stack Preferences
@@ -57,7 +58,16 @@ Every Helvet repository exposes the same `Makefile` verbs (with `make help` as `
 | `make release-ios` | Test → auto-bump `patch` + build (optional `BUMP=patch\|minor\|major\|none` or `VERSION=x.y.z`) → `xcodegen` → archive → upload to TestFlight → commit & push |
 | `make release-ios-dry` | Archive & export IPA locally into `dist/` without uploading or committing (restores `project.yml`) |
 
+### macOS Direct Distribution (Developer ID + Notarized DMG + Sparkle 2)
+- Canonical macOS release scripts live in `templates/scripts/release-mac.sh`, `release-check.sh`, and `update_appcast.py`.
+- All Helvet macOS apps distribute universal (`arm64` + `x86_64`) Developer ID-exported, notarized & stapled ZIP + DMG binaries with **Sparkle 2** EdDSA-signed appcast feeds hosted on the public `jminguely/helvet` repository:
+  - Release tag: `<slug>-v<VERSION>` (local source tag `v<VERSION>`)
+  - Rolling appcast release tag: `appcasts` containing `<slug>.xml`
+  - Keychain Sparkle EdDSA account: `ch.helvet.<slug>` (legacy apps may override `SPARKLE_ACCOUNT` in `scripts/helvet.conf`)
+  - Notary keychain profile: `helvet-notary`
+- `release-mac.sh` auto-bumps `patch` by default (`BUMP=patch|minor|major` or `VERSION=X.Y.Z`), runs tests and Visual QA gate (`SKIP_QA=1`), and rolls back `project.yml` cleanly on failure or dry-run.
+
 ### Shared Studio Credentials & Config
-- **Per-repo config (`scripts/helvet.conf`)**: Declares `APP_NAME`, `APP_SLUG`, `IOS_DIR`, `IOS_PROJECT`, `IOS_SCHEME`, and `TEST_CMD` so the reusable release scripts from `templates/scripts/` work unchanged across repos.
+- **Per-repo config (`scripts/helvet.conf`)**: Declares `APP_NAME`, `APP_SLUG`, `IOS_DIR`, `IOS_PROJECT`, `IOS_SCHEME` (leave empty for macOS-only apps), `IOS_PRODUCT_NAME`, `MAC_SCHEME`, `MAC_PRODUCT_NAME`, `MAC_IS_CATALYST` (`0`/`1`), `QA_UI_TEST_TARGET`, `QA_IOS_BUNDLE_ID`, `ACCENT_HEX`, `TEST_CMD`, `PRE_BUILD_CMD`, `SPARKLE_ACCOUNT`, `APPCAST_ASSET`, `RELEASE_TAG_PREFIX`, and optional `TEAM_XCCONFIG` so the reusable scripts from `templates/scripts/` work unchanged across repos.
 - **Version source of truth**: Store `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `project.yml` and reference them via `$(MARKETING_VERSION)` / `$(CURRENT_PROJECT_VERSION)` in `Info.plist`. Only set `ITSAppUsesNonExemptEncryption = false` when the app uses solely standard OS HTTPS/TLS or verified exempt encryption; apps bundling custom/E2EE application-layer cryptography (e.g. `iroh`, NaCl/ChaCha20-Poly1305 messaging) must verify Apple Export Compliance requirements before public App Store distribution.
-- **Shared App Store Connect API Key (`~/.appstoreconnect/helvet.env`)**: All Helvet apps under the studio Apple team load `ASC_KEY_ID` and `ASC_ISSUER_ID` from `~/.appstoreconnect/helvet.env` (with optional per-app override `~/.appstoreconnect/<app>.env`) and the `.p8` key from `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8`.
+- **Shared App Store Connect API Key (`~/.appstoreconnect/helvet.env`)**: All Helvet apps under the studio Apple team load `ASC_KEY_ID` and `ASC_ISSUER_ID` from `~/.appstoreconnect/helvet.env` first (falling back to `~/.appstoreconnect/<app>.env` only if `helvet.env` is absent, unless `ASC_CONFIG_FILE` is explicitly overridden) and the `.p8` key from `~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8`.

@@ -1,10 +1,26 @@
 # Helvet studio build & release configuration
 APP_NAME="MyApp"
 APP_SLUG="myapp"
-IOS_DIR="."                 # "." if project.yml is at repo root, or "ios" for monorepos
+IOS_DIR="."                     # "." if project.yml is at repo root, or "ios" for monorepos
 IOS_PROJECT="MyApp.xcodeproj"
-IOS_SCHEME="MyAppIOS"
-MAC_SCHEME="MyAppMac"       # Optional; enables macOS capture in `make qa-full`
+IOS_SCHEME="MyAppIOS"           # Set to "" for macOS-only apps (e.g. Ward)
+IOS_PRODUCT_NAME=""             # Defaults to $APP_NAME; set when PRODUCT_NAME differs (e.g. "ChiffresIOS")
+MAC_SCHEME="MyAppMac"           # Optional; enables macOS capture in `make qa-full` and `make release`
+MAC_PRODUCT_NAME=""             # Defaults to $APP_NAME
+MAC_IS_CATALYST=0               # Set to 1 for Mac Catalyst macOS targets (e.g. Polar)
+TEST_CMD=""                     # e.g. "cd Packages/MyAppKit && swift test" or ".venv/bin/python -m pytest -v tests/"
+PRE_BUILD_CMD=""                # Optional hook executed before xcodebuild (e.g. "./scripts/setup-deps.sh")
+
+# Visual QA
 QA_UI_TEST_TARGET="MyAppUITests"
 QA_IOS_BUNDLE_ID="ch.helvet.myapp.ios"
-TEST_CMD=""                 # e.g. "cd Packages/MyAppKit && swift test" or ".venv/bin/python -m pytest -v tests/"
+ACCENT_HEX="#1F56B8"            # Precision accent hex used in the HTML Visual QA contact sheet
+
+# macOS Direct Distribution (Developer ID + Notarized DMG + Sparkle 2)
+RELEASE_REPO="jminguely/helvet"
+RELEASE_TAG_PREFIX="${APP_SLUG}-v"
+APPCAST_TAG="appcasts"
+APPCAST_ASSET="${APP_SLUG}.xml"
+NOTARY_PROFILE="helvet-notary"
+SPARKLE_ACCOUNT="ch.helvet.${APP_SLUG}"
+TEAM_XCCONFIG=""                # Optional xcconfig fallback for DEVELOPMENT_TEAM (e.g. "Config/Local.xcconfig")

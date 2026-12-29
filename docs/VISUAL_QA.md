@@ -52,7 +52,12 @@ Examples:
 
 ## 4. Two-Tier Matrix & Standard Command Grammar
 
-Copy `templates/scripts/qa.sh` into `<repo>/scripts/qa.sh`, declare `QA_UI_TEST_TARGET` and `QA_IOS_BUNDLE_ID` in `scripts/helvet.conf`, and wire these standard `Makefile` targets:
+Copy `templates/scripts/qa.sh` into `<repo>/scripts/qa.sh`, configure `scripts/helvet.conf`, and wire these standard `Makefile` targets. The single unified `qa.sh` supports all 4 Apple target shapes:
+
+- **Universal iOS + native macOS** (`IOS_SCHEME` + `MAC_SCHEME`) — e.g. Chiffres, Recetas, Press, Licht
+- **iOS-only** (`IOS_SCHEME`, empty `MAC_SCHEME`) — e.g. Aerea, Coucou
+- **iOS + Mac Catalyst** (`IOS_SCHEME` + `MAC_SCHEME` + `MAC_IS_CATALYST=1`) — e.g. Polar
+- **macOS-only** (`IOS_SCHEME=""`, `MAC_SCHEME`) — e.g. Ward (fast = Light + Dark, full = Light + Dark + XXL via `--helvet-qa-full`)
 
 | Command | Matrix & Purpose | Typical Time |
 | --- | --- | --- |
