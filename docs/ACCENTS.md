@@ -11,9 +11,10 @@ All accents are calibrated for:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `vermilion` | **Swiss Vermilion** | `#D63B22` | `#F2573D` | `#D63B22` | `#BF321B` / `#C9341C` | SBB station clock, finance, accounting, precision admin | **Chiffres** |
 | `cobalt` | **Alpine Cobalt** | `#1F56B8` | `#5B92F5` | `#1F56B8` | `#194799` / `#2864CC` | Technical tools, developer utilities, networking, docs | *Available* |
-| `emerald` | **Glacier Emerald** | `#157A4B` | `#34C77B` | `#157A4B` | `#11653E` / `#1B8F59` | Health, habits, personal knowledge, calm trackers | *Available* |
+| `emerald` | **Glacier Emerald** | `#157A4B` | `#34C77B` | `#157A4B` | `#11653E` / `#1B8F59` | Health, habits, personal knowledge, culinary craft | **Recetas** |
 | `amber` | **Signal Ochre** | `#A85D00` | `#F0A32B` | `#A85D00` | `#8C4D00` / `#C26B00` | Audio, music gear, creative studio, field recording | *Available* |
-| `plum` | **Graphite Plum** | `#7E3AF2` | `#A78BFA` | `#6D28D9` | `#5B21B6` / `#7C3AED` | Writing, notes, media curation, design tools | *Available* |
+| `plum` | **Graphite Plum** | `#7E3AF2` | `#A78BFA` | `#6D28D9` | `#5B21B6` / `#7C3AED` | Writing, notes, media curation, design tools | **Press** |
+| `terracotta` | **Kiln Terracotta** | `#B24A24` | `#E8825A` | `#B24A24` | `#963D1C` / `#C4552B` | Gardening, botanical craft, terracotta pots, sunlit studio | **Licht** |
 
 ## Rules for Adding a New Accent
 1. Never use neon/saturated web defaults (`#007AFF`, `#00FF00`, `#FF00FF`).

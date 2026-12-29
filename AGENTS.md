@@ -10,6 +10,7 @@ When building or modifying any Helvet app (macOS, iOS/iPadOS, or Web):
    - `docs/ACCENTS.md` — per-app precision accent selection (strictly 1 accent per app)
    - `docs/ANTI_PATTERNS.md` — hard "never do this" guardrails
    - `docs/ENGINEERING.md` — local-first storage, keyboard ergonomics, release hygiene
+   - `docs/VISUAL_QA.md` — `#if DEBUG` simulator seeding (`--helvet-qa-seed`), `helvet.*` accessibility IDs, `make qa` / `make qa-full` / `make sim-seed`
 2. **Use `tokens/tokens.json` as the color/spacing authority.** Do not invent ad-hoc hex values or fall back to stock system blue.
 3. **Bootstrap every new app with:**
    - `PRODUCT.md` (from `templates/PROJECT_PRODUCT.md`, `impeccable:product-schema 1`)

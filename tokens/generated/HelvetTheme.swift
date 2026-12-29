@@ -14,6 +14,7 @@ public enum HelvetAccent: String, CaseIterable, Sendable {
         case emerald // Glacier Emerald
         case amber // Signal Ochre
         case plum // Graphite Plum
+        case terracotta // Kiln Terracotta
 
     public var color: Color {
         switch self {
@@ -22,6 +23,7 @@ public enum HelvetAccent: String, CaseIterable, Sendable {
         case .emerald: return .helvetAdaptive(light: (0.082, 0.478, 0.294), dark: (0.204, 0.780, 0.482))
         case .amber: return .helvetAdaptive(light: (0.659, 0.365, 0.000), dark: (0.941, 0.639, 0.169))
         case .plum: return .helvetAdaptive(light: (0.494, 0.227, 0.949), dark: (0.655, 0.545, 0.980))
+        case .terracotta: return .helvetAdaptive(light: (0.698, 0.290, 0.141), dark: (0.910, 0.510, 0.353))
         }
     }
 
@@ -32,6 +34,7 @@ public enum HelvetAccent: String, CaseIterable, Sendable {
         case .emerald: return .helvetAdaptive(light: (0.082, 0.478, 0.294), dark: (0.082, 0.478, 0.294))
         case .amber: return .helvetAdaptive(light: (0.659, 0.365, 0.000), dark: (0.659, 0.365, 0.000))
         case .plum: return .helvetAdaptive(light: (0.427, 0.157, 0.851), dark: (0.427, 0.157, 0.851))
+        case .terracotta: return .helvetAdaptive(light: (0.698, 0.290, 0.141), dark: (0.698, 0.290, 0.141))
         }
     }
 
@@ -42,6 +45,7 @@ public enum HelvetAccent: String, CaseIterable, Sendable {
         case .emerald: return .helvetAdaptive(light: (0.067, 0.396, 0.243), dark: (0.106, 0.561, 0.349))
         case .amber: return .helvetAdaptive(light: (0.549, 0.302, 0.000), dark: (0.761, 0.420, 0.000))
         case .plum: return .helvetAdaptive(light: (0.357, 0.129, 0.714), dark: (0.486, 0.227, 0.929))
+        case .terracotta: return .helvetAdaptive(light: (0.588, 0.239, 0.110), dark: (0.769, 0.333, 0.169))
         }
     }
 }
@@ -57,100 +61,100 @@ public enum HelvetTheme {
 
     // MARK: - Adaptive Monochrome Chassis
 
-    /// Left navigation rail / sidebar chrome
+    /// Whisper-quiet warm stone desktop navigation rail / sidebar chrome
     public static let rail = Color.helvetAdaptive(
-        light: (0.937, 0.937, 0.949), // #EFEFF2
-        dark: (0.078, 0.078, 0.090)   // #141417
+        light: (0.980, 0.976, 0.969), // #FAF9F7
+        dark: (0.067, 0.067, 0.075)   // #111113
     )
 
-    /// Main workspace canvas behind elevated cards
+    /// Pure white / deep obsidian primary workspace canvas
     public static let canvas = Color.helvetAdaptive(
-        light: (0.965, 0.965, 0.973), // #F6F6F8
-        dark: (0.055, 0.055, 0.063)   // #0E0E10
-    )
-
-    /// Elevated cards, sheets, list panes, secondary buttons
-    public static let surface = Color.helvetAdaptive(
         light: (1.000, 1.000, 1.000), // #FFFFFF
-        dark: (0.098, 0.098, 0.114)   // #19191D
+        dark: (0.043, 0.043, 0.047)   // #0B0B0C
     )
 
-    /// Quiet pills, hover fills, recessed inputs
+    /// Warm matte paper borderless tonal tiles, stat blocks, step cards, secondary capsule buttons
+    public static let surface = Color.helvetAdaptive(
+        light: (0.961, 0.957, 0.945), // #F5F4F1
+        dark: (0.098, 0.098, 0.106)   // #19191B
+    )
+
+    /// Pressed / hover / subtle recessed tonal fills
     public static let surfaceSubtle = Color.helvetAdaptive(
-        light: (0.925, 0.925, 0.941), // #ECECF0
-        dark: (0.137, 0.137, 0.161)   // #232329
+        light: (0.925, 0.918, 0.898), // #ECEAE5
+        dark: (0.137, 0.137, 0.149)   // #232326
     )
 
-    /// Active navigation rail pill (elevated monochrome)
+    /// Active navigation rail capsule (elevated monochrome)
     public static let selection = Color.helvetAdaptive(
         light: (1.000, 1.000, 1.000), // #FFFFFF
-        dark: (0.157, 0.157, 0.188)   // #282830
+        dark: (0.137, 0.137, 0.149)   // #232326
     )
 
-    /// Selected row inside list panes
+    /// Selected row fill inside list panes
     public static let listSelection = Color.helvetAdaptive(
-        light: (0.918, 0.918, 0.937), // #EAEAEF
-        dark: (0.157, 0.157, 0.188)   // #282830
+        light: (0.961, 0.957, 0.945), // #F5F4F1
+        dark: (0.110, 0.110, 0.122)   // #1C1C1F
     )
 
-    /// 0.5-1pt precision Swiss borders and dividers
+    /// Ultra-quiet structural pane & inset dividers (never card outlines)
     public static let hairline = Color.helvetAdaptive(
-        light: (0.886, 0.886, 0.906), // #E2E2E7
-        dark: (0.165, 0.165, 0.196)   // #2A2A32
+        light: (0.933, 0.925, 0.910), // #EEECE8
+        dark: (0.141, 0.141, 0.157)   // #242428
     )
 
-    /// Primary headings, body copy, tabular figures, monochrome links
+    /// Warm charcoal primary headings, body copy, tabular figures, monochrome links
     public static let inkPrimary = Color.helvetAdaptive(
-        light: (0.067, 0.067, 0.078), // #111114
-        dark: (0.957, 0.957, 0.965)   // #F4F4F6
+        light: (0.086, 0.086, 0.078), // #161614
+        dark: (0.961, 0.957, 0.945)   // #F5F4F1
     )
 
     /// Secondary labels, metadata, captions
     public static let inkSecondary = Color.helvetAdaptive(
-        light: (0.373, 0.376, 0.420), // #5F606B
-        dark: (0.604, 0.608, 0.651)   // #9A9BA6
+        light: (0.384, 0.380, 0.365), // #62615D
+        dark: (0.620, 0.616, 0.596)   // #9E9D98
     )
 
-    /// Section headers, quiet dates, subtle icons (>=4.6:1 AA)
+    /// Quiet dates, section labels, chevrons (>=4.6:1 AA)
     public static let inkTertiary = Color.helvetAdaptive(
-        light: (0.424, 0.427, 0.475), // #6C6D79
-        dark: (0.525, 0.529, 0.580)   // #868794
+        light: (0.459, 0.455, 0.435), // #75746F
+        dark: (0.522, 0.518, 0.498)   // #85847F
     )
 
     // MARK: - Restrained Semantic Micro-Indicators
 
-    /// 5.5pt status dot on Completed/Paid, positive deltas
+    /// 6pt micro-indicator on Completed/Paid, positive deltas
     public static let positive = Color.helvetAdaptive(
         light: (0.086, 0.541, 0.322), // #168A52
         dark: (0.204, 0.780, 0.482)   // #34C77B
     )
 
-    /// 5.5pt status dot on Pending/Needs Review
+    /// 6pt micro-indicator on Pending/Adjusted/Needs Review
     public static let warning = Color.helvetAdaptive(
         light: (0.604, 0.357, 0.000), // #9A5B00
         dark: (0.898, 0.627, 0.141)   // #E5A024
     )
 
-    /// Destructive actions, Overdue/Error states
+    /// Destructive actions, Overdue / Error states
     public static let critical = Color.helvetAdaptive(
         light: (0.839, 0.231, 0.133), // #D63B22
         dark: (0.949, 0.341, 0.239)   // #F2573D
     )
 
-    /// Monochrome slate for neutral-active states (zero system blue)
+    /// Warm stone slate for neutral-active states (zero system blue)
     public static let info = Color.helvetAdaptive(
-        light: (0.322, 0.325, 0.369), // #52535E
-        dark: (0.631, 0.635, 0.682)   // #A1A2AE
+        light: (0.384, 0.380, 0.365), // #62615D
+        dark: (0.620, 0.616, 0.596)   // #9E9D98
     )
 
     // MARK: - Layout & Geometry Metrics
 
     public static let railWidth: CGFloat = 224
-    public static let radiusCard: CGFloat = 12
-    public static let radiusControl: CGFloat = 8
-    public static let radiusCompact: CGFloat = 7
+    public static let radiusCard: CGFloat = 20
+    public static let radiusControl: CGFloat = 14
+    public static let radiusCompact: CGFloat = 10
     public static let hairlineWidth: CGFloat = 1
-    public static let statusDotSize: CGFloat = 5.5
+    public static let statusDotSize: CGFloat = 6
     public static let railDotSize: CGFloat = 6
 }
 

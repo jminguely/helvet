@@ -17,9 +17,10 @@ Every Helvet app shares the same monochrome architectural chassis, data-ownershi
 | `docs/ICONOGRAPHY.md` | App icon grammar (obsidian casing, Swiss ivory glyph, 1 accent detail) + macOS vs. iOS/Web export rules. |
 | `docs/ANTI_PATTERNS.md` | Hard prohibitions to prevent generic SaaS / AI-slop drift. |
 | `docs/ENGINEERING.md` | Local-first storage patterns, keyboard-first ergonomics, and release conventions. |
+| `docs/VISUAL_QA.md` | Zero-dependency Visual QA, Simulator seeding (`--helvet-qa-seed`), `helvet.*` accessibility IDs, and HTML contact sheet standard. |
 | `tokens/tokens.json` | Single source of truth for all chassis colors, semantic dots, spacing, radii, and accent pairs. |
 | `tokens/build-tokens.py` | Regenerates `tokens/generated/HelvetTheme.swift` and `tokens/generated/helvet-tokens.css`. |
-| `templates/` | Copy-ready `PROJECT_DESIGN.md`, `PROJECT_PRODUCT.md`, `generate-icon.swift`, and `web-starter.css`. |
+| `templates/` | Copy-ready `PROJECT_DESIGN.md`, `PROJECT_PRODUCT.md`, `Makefile.template`, `scripts/` (TestFlight & release helpers), `generate-icon.swift`, and `web-starter.css`. |
 | `skill/SKILL.md` | Global Antigravity / cross-agent skill (symlinked to `~/.agents/skills/helvet`). |
 
 ---
@@ -40,3 +41,6 @@ Every Helvet app shares the same monochrome architectural chassis, data-ownershi
 | App | Platforms | Accent | Status |
 | --- | --- | --- | --- |
 | **Chiffres** | macOS, iOS, iPadOS | Swiss Vermilion (`#D63B22` / `#F2573D`) | Active |
+| **Press** | macOS, iOS, iPadOS | Graphite Plum (`#7E3AF2` / `#A78BFA`) | Active |
+| **Recetas** | macOS, iOS, iPadOS | Glacier Emerald (`#157A4B` / `#34C77B`) | Active |
+| **Licht** | macOS, iOS, iPadOS | Kiln Terracotta (`#B24A24` / `#E8825A`) | Active |

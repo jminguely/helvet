@@ -1,0 +1,10 @@
+# Helvet studio build & release configuration
+APP_NAME="MyApp"
+APP_SLUG="myapp"
+IOS_DIR="."                 # "." if project.yml is at repo root, or "ios" for monorepos
+IOS_PROJECT="MyApp.xcodeproj"
+IOS_SCHEME="MyAppIOS"
+MAC_SCHEME="MyAppMac"       # Optional; enables macOS capture in `make qa-full`
+QA_UI_TEST_TARGET="MyAppUITests"
+QA_IOS_BUNDLE_ID="ch.helvet.myapp.ios"
+TEST_CMD=""                 # e.g. "cd Packages/MyAppKit && swift test" or ".venv/bin/python -m pytest -v tests/"
